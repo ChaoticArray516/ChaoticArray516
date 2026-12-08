@@ -1,0 +1,52 @@
+name: update cards
+
+# 把两张统计卡渲染成自带 SVG 提交进本仓库，彻底不依赖任何公共实例。
+# 不用这套方案就删掉本文件，README 继续走外链即可。
+
+on:
+  schedule:
+    # 每日 UTC 00:00（北京时间 08:00）
+    - cron: "0 0 * * *"
+  # 首次部署手动点一次，不必等排程
+  workflow_dispatch:
+
+# 提交 SVG 需要写权限。仓库 Settings → Actions → General → Workflow permissions
+# 也要选 "Read and write permissions"，否则下面 git push 会 403。
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Render stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          # 色值全部取自 Kanagawa 色板，与 README 内其余 widget 完全一致
+          options: username=${{ github.repository_owner }}&show_icons=true&bg_color=1F1F28&title_color=7E9CD8&text_color=DCD7BA&icon_color=D27E99&border_color=54546D
+          path: profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          # 拿不到数据就让 workflow 失败，而不是写入一张 "Something went wrong" 的卡
+          fail_on_error: true
+
+      - name: Render top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&bg_color=1F1F28&title_color=7E9CD8&text_color=DCD7BA&border_color=54546D&locale=en
+          path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile
+          git commit -m "chore: refresh stats cards" || exit 0
+          git push

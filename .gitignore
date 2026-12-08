@@ -1,0 +1,8 @@
+# 本地工程性文件，不进公开仓库
+.workbuddy/
+preview/
+.tmp/
+.tmp_remote/
+.chrome-profile/
+.cp/
+_snk.js
