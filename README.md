@@ -1,5 +1,5 @@
 <!-- 统计卡与蛇直链已绑定 ChaoticArray516。
-     EMAIL_ALIAS 为邮箱占位符，按要求保留，不填真实邮箱。
+     联系方式已填入真实邮箱，可点击 mailto 直接发信。
      语言策略：全页仅英文 + 中文。不使用任何日文内容，也不使用日文字形字体。 -->
 
 <div align="center">
@@ -31,5 +31,5 @@
 </div>
 
 <div align="center">
-  Contact · EMAIL_ALIAS
+  Contact · <a href="mailto:chaoticarray.rf516@gmail.com" style="color:#7E9CD8">chaoticarray.rf516@gmail.com</a>
 </div>
