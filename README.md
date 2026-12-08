@@ -31,5 +31,5 @@
 </div>
 
 <div align="center">
-  Contact · <a href="mailto:chaoticarray.rf516@gmail.com" style="color:#7E9CD8">chaoticarray.rf516@gmail.com</a>
+  Contact · <a href="mailto:chaoticarray.rf516@gmail.com">chaoticarray.rf516@gmail.com</a>
 </div>
